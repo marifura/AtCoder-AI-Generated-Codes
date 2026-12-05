@@ -30,7 +30,8 @@ public:
     }
 
     int limit() const noexcept {
-        return static_cast<int>(smallest_factor_.size()) - 1;
+        if (smallest_factor_.empty()) return -1;
+        return static_cast<int>(smallest_factor_.size() - 1);
     }
 
     // 0, 1, 負数は false。上限を超える値に対しては篩を自動拡張する。
